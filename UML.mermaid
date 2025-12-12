@@ -1,0 +1,92 @@
+classDiagram
+    class App {
+        - Scanner scanner
+        + main(String[]) void
+        + displayMenu() void
+        + linearSearchOption() void
+        + binarySearchOption() void
+        + oN2SortingOption() void
+        + oNLogNSortingOption() void
+        + sortingPerformanceOption() void
+        + randomInts(int) Integer[]
+        + randomIntsArray(int) int[]
+    }
+
+    class Measurement {
+        - long timeTaken
+        - long numComparisons
+        + Measurement()
+        + setTimeTaken(long) void
+        + setNumComparisons(long) void
+        + getTimeTaken() long
+        + getNumComparisons() long
+    }
+
+    class LinearSearch {
+        + search(int[], int) boolean
+    }
+
+    class BinarySearch {
+        + search(T[] data, int min, int max, T target) boolean
+    }
+
+    class BubbleSort {
+        - Measurement measurement
+        + sort(int[]) void
+        + getMeasurement() Measurement
+    }
+
+    class InsertionSort {
+        - Measurement measurement
+        + insertAndShift(T[]) void
+        + sort(int[]) void
+        + sort(Integer[]) void
+        + getMeasurement() Measurement
+    }
+
+    class SelectionSort {
+        - Measurement measurement
+        + selectionSort(T[]) void
+        + sort(int[]) void
+        + getMeasurement() Measurement
+    }
+
+    class MergeSort {
+        - Measurement measurement
+        - long comparisons
+        + mergeSort(T[]) void
+        - mergeSort(T[], int, int) void
+        - merge(T[], int, int, int) void
+        + sort(int[]) void
+        - mergeSort(int[], int, int) void
+        - merge(int[], int, int, int) void
+        + getMeasurement() Measurement
+    }
+
+    class QuickSort {
+        - Measurement measurement
+        - long comparisons
+        + sort(T[]) void
+        - sort(T[], int, int) void
+        - partition(T[], int, int) int
+        - swap(T[], int, int) void
+        + sort(int[]) void
+        - sortInt(int[], int, int) void
+        - partitionInt(int[], int, int) int
+        - swapInt(int[], int, int) void
+        + getMeasurement() Measurement
+    }
+
+    App --> LinearSearch : uses
+    App --> BinarySearch : uses
+    App --> BubbleSort : uses
+    App --> InsertionSort : uses
+    App --> SelectionSort : uses
+    App --> MergeSort : uses
+    App --> QuickSort : uses
+
+    BubbleSort --> Measurement : has
+    InsertionSort --> Measurement : has
+    SelectionSort --> Measurement : has
+    MergeSort --> Measurement : has
+    QuickSort --> Measurement : has
